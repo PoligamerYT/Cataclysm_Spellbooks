@@ -1,6 +1,6 @@
 package net.acetheeldritchking.cataclysm_spellbooks.entity.spells.parting_shot;
 
-import com.github.L_Ender.cataclysm.client.particle.TrackLightningParticle;
+import com.github.L_Ender.cataclysm.client.particle.Options.TrackLightningParticleOptions;
 import com.github.L_Ender.cataclysm.entity.effect.ScreenShake_Entity;
 import io.redspace.ironsspellbooks.api.registry.SchoolRegistry;
 import io.redspace.ironsspellbooks.api.util.Utils;
@@ -56,13 +56,13 @@ public class PartingShotProjectile extends AbstractMagicProjectile implements Ge
     @Override
     public void trailParticles() {
         Vec3 vec3 = this.position().subtract(getDeltaMovement());
-        this.level().addParticle(new TrackLightningParticle.OrbData(232, 59, 59), vec3.x, vec3.y, vec3.z, vec3.x, vec3.y, vec3.z);
+        this.level().addParticle(new TrackLightningParticleOptions(232, 59, 59), vec3.x, vec3.y, vec3.z, vec3.x, vec3.y, vec3.z);
     }
 
     @Override
     public void impactParticles(double x, double y, double z) {
         //MagicManager.spawnParticles
-                //(level, new TrackLightningParticle.OrbData(255, 6, 62), x, y, z, 3, 0, 0, 0, 0.5, true);
+                //(level, new TrackLightningParticleOptions(255, 6, 62), x, y, z, 3, 0, 0, 0, 0.5, true);
     }
 
     @Override
@@ -99,9 +99,9 @@ public class PartingShotProjectile extends AbstractMagicProjectile implements Ge
         Vec3 center = this.position().add(deltaMovement);
         arcVec = center.add(new Vec3((this.random.nextFloat() - 0.5F), (this.random.nextFloat() - 0.5F), (this.random.nextFloat() - 0.5F)));
 
-        //this.level.addParticle(new TrackLightningParticle.OrbData(255, 6, 62), arcVec.x, arcVec.y, arcVec.z, 0, 0, 0);
+        //this.level.addParticle(new TrackLightningParticleOptions(255, 6, 62), arcVec.x, arcVec.y, arcVec.z, 0, 0, 0);
 
-        this.level().addParticle(new TrackLightningParticle.OrbData(232, 59, 59), center.x, center.y, center.z, arcVec.x, arcVec.y, arcVec.z);
+        this.level().addParticle(new TrackLightningParticleOptions(232, 59, 59), center.x, center.y, center.z, arcVec.x, arcVec.y, arcVec.z);
 
         super.tick();
     }
